@@ -107,6 +107,8 @@ button.thumbbtn { padding: 0; border: 0; background: none; display: block; }
   padding: max(16px, env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px)); }
 #lb img { max-width: 100%; max-height: 100%; border-radius: 8px; }
 #lb button { position: absolute; top: max(12px, env(safe-area-inset-top, 0px)); right: 12px; background: #ffffff; color: #111111; }
+.importbox { background: var(--gold-bg); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.importbox strong { color: var(--gold); }
 [hidden] { display: none !important; }
 </style>
 </head>
@@ -149,7 +151,7 @@ button.thumbbtn { padding: 0; border: 0; background: none; display: block; }
   <section class="tiles">
     <div class="tile in"><span class="label">Total saldo masuk</span><span class="val" id="tin">Rp 0</span></div>
     <div class="tile out"><span class="label">Total saldo keluar</span><span class="val" id="tout">Rp 0</span></div>
-    <div class="tile gold"><span class="label">Saldo emas</span><span class="val" id="temas">0 g</span></div>
+    <div class="tile gold"><span class="label">Saldo emas</span><span class="val" id="temas">0 mayam</span></div>
   </section>
 
   <div class="tabs" role="group" aria-label="Pilih tabel">
@@ -186,6 +188,11 @@ button.thumbbtn { padding: 0; border: 0; background: none; display: block; }
       </div>
     </form>
 
+    <div class="importbox" id="importbox" hidden>
+      <div><strong>Impor catatan UANG CUP</strong><br><span class="msg">Memasukkan 36 transaksi kas dan 2 pembelian emas dari catatan lama (Agustus 2024 sampai Oktober 2026). Cukup sekali. Tombol ini hilang setelah impor.</span></div>
+      <div class="actions"><button class="primary" id="imp-go" type="button">Impor sekarang</button><span class="msg" id="imp-msg" role="status"></span></div>
+    </div>
+
     <section class="tablebox" aria-label="Tabel laporan kas cup">
       <table>
         <thead>
@@ -210,7 +217,7 @@ button.thumbbtn { padding: 0; border: 0; background: none; display: block; }
       </div>
       <div class="fields">
         <div class="field"><label for="e-tgl">Tanggal transaksi</label><input id="e-tgl" type="date" required></div>
-        <div class="field"><label for="e-gram">Berat emas (gram)</label><input id="e-gram" type="text" inputmode="decimal" placeholder="0"></div>
+        <div class="field"><label for="e-gram">Berat emas (mayam)</label><input id="e-gram" type="text" inputmode="decimal" placeholder="0"></div>
         <div class="field"><label for="e-uang" id="lbl-uang">Uang pembelian (Rp)</label><input id="e-uang" type="text" inputmode="numeric" placeholder="0"></div>
         <div class="field wide"><label for="e-ket">Keterangan</label><input id="e-ket" type="text" maxlength="200" placeholder="Contoh: emas batangan, toko, kadar"></div>
         <div class="field wide"><span class="prev" id="eprev" aria-live="polite"></span></div>
@@ -225,7 +232,7 @@ button.thumbbtn { padding: 0; border: 0; background: none; display: block; }
       <table>
         <thead>
           <tr>
-            <th>Tanggal</th><th>Jenis</th><th class="n">Berat</th><th class="n">Total uang</th><th class="n">Harga per gram</th><th class="n">Saldo emas</th><th>Keterangan</th><th class="eactcol" hidden></th>
+            <th>Tanggal</th><th>Jenis</th><th class="n">Berat</th><th class="n">Total uang</th><th class="n">Harga per mayam</th><th class="n">Saldo emas</th><th>Keterangan</th><th class="eactcol" hidden></th>
           </tr>
         </thead>
         <tbody id="erows"></tbody>
@@ -251,11 +258,15 @@ button.thumbbtn { padding: 0; border: 0; background: none; display: block; }
   var loadedKas = false, loadedEmas = false, emasDenied = false;
   var armed = null, armTimer = null, curSaldo = 0, curEmas = 0;
   var mode = 'in', emode = 'beli', formReady = false, foto = '', fotoBusy = false;
+  // Catatan lama. Kolom "gram" di database menyimpan angka dalam satuan mayam.
+  var IMPORT = {"kas":[["2024-08-13",7000000,0,"TF dari cup"],["2024-08-16",0,500000,"TF an/SUP (Cash Ringgit sm tmn cup)"],["2024-08-28",0,1000000,"Untuk nyak"],["2024-08-28",0,1000000,"Untuk Ummi"],["2024-10-02",15000000,0,"TF dari cup"],["2025-02-11",10000000,0,"TF dari cup"],["2025-02-05",0,1500000,"Beli tiket plg cup"],["2025-02-16",0,2500000,"Tarek Cash"],["2025-02-16",0,3100000,"Beli tiket balek"],["2025-02-18",0,3000000,"Tarek Cash"],["2025-03-16",0,1200000,"Kasi uang Agil+icha + Dek Upa + Mak Nur"],["2025-11-09",0,1400000,"Beli tiket plg cup"],["2025-11-14",1400000,0,"TF balek uang tiket"],["2025-12-03",80000000,0,"TF dari cup"],["2025-12-04",0,4000000,"TF ke Aan"],["2025-12-04",0,4000000,"Amanah TF ke ummi"],["2025-12-09",8030000,0,"TF dari cup"],["2025-12-22",16230000,0,"TF dari cup"],["2026-01-20",8500000,0,"TF dari cup"],["2026-01-20",0,2000000,"Amanah TF ke ummi"],["2026-01-20",0,100000,"Dek Abi"],["2026-01-20",0,100000,"Safa"],["2026-01-20",0,200000,"Filzah"],["2026-03-11",5000000,0,"TF dari cup"],["2026-03-11",0,420000,"Amanah tuk Nyak dr kwn cup"],["2026-03-12",0,1000000,"Amanah tuk Ummi"],["2026-03-12",0,200000,"Safa"],["2026-03-12",0,200000,"Filzah"],["2026-03-12",0,200000,"Abbi"],["2026-03-29",0,1000000,"QRIS DANA Agil"],["2026-10-11",1300000,0,"TF dari cup"],["2026-10-12",0,500000,"Amanah tuk Ummi"],["2026-10-12",0,500000,"Amanah tuk Nyak"],["2026-10-12",0,100000,"Safa"],["2026-10-12",0,100000,"Filzah"],["2026-10-12",0,100000,"Abbi"]],"emas":[["2026-07-01","beli",10.25,72400000,"Kalung"],["2026-07-20","beli",5.1,35000000,"Gelang"]]};
+  var IMP_BASE = 1735689600000;
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
 
   function num(x) { return Number(x) || 0; }
   function r3(x) { return Math.round(x * 1000) / 1000; }
   function rp(n) { return (n < 0 ? '-Rp ' : 'Rp ') + Math.abs(n).toLocaleString('id-ID'); }
-  function fmtGram(g) { return g.toLocaleString('id-ID', { maximumFractionDigits: 3 }) + ' g'; }
+  function fmtGram(g) { return g.toLocaleString('id-ID', { maximumFractionDigits: 3 }) + ' mayam'; }
   function digits(s) { return String(s || '').replace(/\D/g, ''); }
   function parseGram(s) {
     var v = parseFloat(String(s || '').replace(',', '.'));
@@ -441,6 +452,8 @@ button.thumbbtn { padding: 0; border: 0; background: none; display: block; }
     ee.hidden = eg.length > 0;
     if (!eg.length) ee.textContent = emasDenied ? 'Data emas tidak dapat dimuat.' : (!loadedEmas ? 'Memuat data…' : (canWrite ? 'Belum ada transaksi emas. Isi form di atas untuk mencatat pembelian atau penjualan pertama.' : 'Belum ada transaksi emas yang dicatat.'));
     document.querySelector('.eactcol').hidden = !canWrite;
+    var hasImp = rowsKas.concat(rowsEmas).some(function (r) { return String(r.id).indexOf('imp-') === 0; });
+    $('importbox').hidden = !(canWrite && loadedKas && loadedEmas && !emasDenied && !hasImp);
     $('emas-notice').hidden = !emasDenied;
   }
 
@@ -506,6 +519,26 @@ button.thumbbtn { padding: 0; border: 0; background: none; display: block; }
     });
     setMode('in'); setEMode('beli');
 
+    var impArmed = false, impTimer = null;
+    $('imp-go').addEventListener('click', function () {
+      var b = $('imp-go');
+      if (!impArmed) {
+        impArmed = true; b.textContent = 'Yakin impor?'; clearTimeout(impTimer);
+        impTimer = setTimeout(function () { impArmed = false; b.textContent = 'Impor sekarang'; }, 4000);
+        return;
+      }
+      impArmed = false; clearTimeout(impTimer); b.disabled = true; setMsg('imp-msg', 'Mengimpor…');
+      var batch = fs.batch();
+      IMPORT.kas.forEach(function (r, i) {
+        batch.set(colKas.doc('imp-k-' + pad2(i + 1)), { tanggal: r[0], masuk: r[1], keluar: r[2], ket: r[3], ts: IMP_BASE + i * 1000 });
+      });
+      IMPORT.emas.forEach(function (r, i) {
+        batch.set(colEmas.doc('imp-e-' + (i + 1)), { tanggal: r[0], jenis: r[1], gram: r[2], uang: r[3], ket: r[4], ts: IMP_BASE + (100 + i) * 1000 });
+      });
+      batch.commit().then(function () { setMsg('imp-msg', 'Selesai diimpor.'); })
+        .catch(function () { setMsg('imp-msg', 'Gagal mengimpor. Periksa koneksi, Rules emas, dan coba lagi.', true); b.disabled = false; b.textContent = 'Impor sekarang'; });
+    });
+
     $('form').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var amt = Number(digits($('f-amt').value)) || 0, tgl = $('f-tgl').value;
@@ -525,7 +558,7 @@ button.thumbbtn { padding: 0; border: 0; background: none; display: block; }
       ev.preventDefault();
       var gm = parseGram($('e-gram').value), uang = Number(digits($('e-uang').value)) || 0, tgl = $('e-tgl').value;
       if (!tgl) { setMsg('e-msg', 'Isi tanggal transaksi.', true); return; }
-      if (!gm) { setMsg('e-msg', 'Isi berat emas dalam gram.', true); return; }
+      if (!gm) { setMsg('e-msg', 'Isi berat emas dalam mayam.', true); return; }
       if (!uang) { setMsg('e-msg', 'Isi jumlah uang.', true); return; }
       if (emode === 'jual' && gm > curEmas + 0.0005) { setMsg('e-msg', 'Saldo emas tidak cukup untuk dijual.', true); return; }
       var btn = $('e-save'); btn.disabled = true; setMsg('e-msg', 'Menyimpan…');
