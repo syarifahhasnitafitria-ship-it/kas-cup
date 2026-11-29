@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laporan Kas Cup</title>
+<meta name="theme-color" content="#1f5f4a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f4f6f3; --surface: #ffffff; --fg: #1a231f; --muted: #5b6a62; --line: #dce2dd;
+  --accent: #1f5f4a; --on-accent: #ffffff;
+  --in: #17703f; --in-bg: #e4f3ea; --out: #a93a26; --out-bg: #fbe9e4;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #111715; --surface: #19211e; --fg: #e8eeea; --muted: #9aa8a0; --line: #2a3530;
+    --accent: #5fc09a; --on-accent: #0d1512; --in: #62d195; --in-bg: #16301f; --out: #f08c76; --out-bg: #36201b;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.45;
+  padding-top: max(20px, env(safe-area-inset-top, 0px));
+  padding-bottom: max(40px, env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+h1 { font-family: var(--font-head); font-size: 1.6rem; line-height: 1.15; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.sub { color: var(--muted); font-size: 0.85rem; margin: 4px 0 0; }
+.badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.pill { font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+.pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.pill.live .dot { background: var(--in); }
+.pill.view { color: var(--out); border-color: var(--out); }
+.pill.admin { color: var(--in); border-color: var(--in); }
+.link { background: transparent; color: var(--accent); border: 1px solid var(--line); padding: 4px 12px; font-size: 0.78rem; border-radius: 999px; }
+.label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.balance { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 6px; }
+.balance .num { font-family: var(--font-head); font-weight: 700; font-size: clamp(2rem, 9vw, 2.8rem); line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.balance .num.neg { color: var(--out); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.tile { border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.tile.in { background: var(--in-bg); } .tile.in .label, .tile.in .val { color: var(--in); }
+.tile.out { background: var(--out-bg); } .tile.out .label, .tile.out .val { color: var(--out); }
+.tile .val { font-family: var(--font-head); font-weight: 700; font-size: 1.3rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+form { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+form h2 { font-family: var(--font-head); font-size: 1.05rem; margin: 0; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field.wide { grid-column: 1 / -1; }
+.field label { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+input { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; width: 100%; min-width: 0; }
+input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input.in { border-color: var(--in); } input.out { border-color: var(--out); }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.seg button { background: var(--bg); color: var(--muted); border: 1px solid var(--line); padding: 12px 10px; }
+.seg button.on.in { background: var(--in-bg); color: var(--in); border-color: var(--in); }
+.seg button.on.out { background: var(--out-bg); color: var(--out); border-color: var(--out); }
+.prev { font-size: 0.9rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); }
+.actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+button { font: inherit; font-weight: 600; cursor: pointer; border-radius: 8px; border: 1px solid transparent; padding: 10px 18px; }
+.primary { background: var(--accent); color: var(--on-accent); }
+.primary:disabled { opacity: 0.6; cursor: default; }
+.msg { font-size: 0.85rem; color: var(--muted); }
+.msg.err { color: var(--out); }
+.notice { background: var(--out-bg); color: var(--out); border-radius: 10px; padding: 12px 14px; font-size: 0.9rem; }
+.tablebox { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-variant-numeric: tabular-nums; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); font-weight: 600; white-space: nowrap; background: var(--surface); }
+td.n, th.n { text-align: right; white-space: nowrap; }
+td.in { color: var(--in); font-weight: 600; } td.out { color: var(--out); font-weight: 600; }
+td.bal { font-weight: 600; }
+td.ket { min-width: 160px; overflow-wrap: anywhere; }
+td.date { white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.del { background: transparent; color: var(--muted); border-color: var(--line); padding: 4px 10px; font-size: 0.78rem; font-weight: 500; }
+.del.sure { background: var(--out); color: #fff; border-color: var(--out); }
+.empty { padding: 28px 16px; text-align: center; color: var(--muted); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Laporan Kas Cup</h1>
+      <p class="sub" id="sub">Memuat data…</p>
+    </div>
+    <div class="badges">
+      <span class="pill" id="sync"><span class="dot"></span><span id="synctxt">Menghubungkan</span></span>
+      <span class="pill view" id="viewonly">Hanya lihat</span>
+      <span class="pill admin" id="adminpill" hidden>Pengelola</span>
+      <button type="button" class="link" id="btn-login">Masuk pengelola</button>
+      <button type="button" class="link" id="btn-logout" hidden>Keluar</button>
+    </div>
+  </header>
+
+  <div class="notice" id="setup" hidden>Aplikasi belum disambungkan ke database. Isi file firebase-config.js dengan data proyek Firebase Anda.</div>
+
+  <form id="login" hidden autocomplete="on">
+    <h2>Masuk pengelola</h2>
+    <div class="fields">
+      <div class="field"><label for="l-email">Email</label><input id="l-email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="l-pass">Password</label><input id="l-pass" type="password" autocomplete="current-password" required></div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="l-go" type="submit">Masuk</button>
+      <span class="msg" id="l-msg" role="status"></span>
+    </div>
+  </form>
+
+  <section class="balance" aria-live="polite">
+    <span class="label">Saldo Cup</span>
+    <span class="num" id="saldo">Rp 0</span>
+  </section>
+
+  <section class="tiles">
+    <div class="tile in"><span class="label">Total saldo masuk</span><span class="val" id="tin">Rp 0</span></div>
+    <div class="tile out"><span class="label">Total saldo keluar</span><span class="val" id="tout">Rp 0</span></div>
+  </section>
+
+  <form id="form" hidden autocomplete="off">
+    <h2>Input saldo</h2>
+    <div class="seg" role="group" aria-label="Jenis saldo">
+      <button type="button" class="in on" id="m-in" aria-pressed="true">+ Saldo masuk</button>
+      <button type="button" class="out" id="m-out" aria-pressed="false">&minus; Saldo keluar</button>
+    </div>
+    <div class="fields">
+      <div class="field"><label for="f-tgl">Tanggal transaksi</label><input id="f-tgl" type="date" required></div>
+      <div class="field"><label for="f-amt" id="lbl-amt">Jumlah saldo masuk (Rp)</label><input id="f-amt" class="in" type="text" inputmode="numeric" placeholder="0"></div>
+      <div class="field wide"><label for="f-ket">Keterangan</label><input id="f-ket" type="text" maxlength="200" placeholder="Contoh: iuran peserta, beli piala"></div>
+      <div class="field wide"><span class="prev" id="prev" aria-live="polite"></span></div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="save" type="submit">Tambah ke Saldo Cup</button>
+      <span class="msg" id="msg" role="status"></span>
+    </div>
+  </form>
+
+  <section class="tablebox" aria-label="Tabel laporan kas cup">
+    <table>
+      <thead>
+        <tr>
+          <th>Tanggal</th><th class="n">Saldo masuk</th><th class="n">Saldo keluar</th><th class="n">Sisa saldo</th><th>Keterangan</th><th class="actcol" hidden></th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden></div>
+  </section>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var rows = [], canWrite = false, col = null, loaded = false;
+  var armed = null, armTimer = null, curSaldo = 0, mode = 'in', formReady = false;
+
+  function rp(n) { return (n < 0 ? '-Rp ' : 'Rp ') + Math.abs(n).toLocaleString('id-ID'); }
+  function digits(s) { return String(s || '').replace(/\D/g, ''); }
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function fmtDate(s) {
+    var p = String(s || '').split('-');
+    if (p.length !== 3) return s || '';
+    var b = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+    return parseInt(p[2], 10) + ' ' + b[parseInt(p[1], 10) - 1] + ' ' + p[0];
+  }
+  function td(cls, text) { var c = document.createElement('td'); if (cls) c.className = cls; c.textContent = text; return c; }
+  function setMsg(t, err) { var m = $('msg'); m.textContent = t; m.className = 'msg' + (err ? ' err' : ''); }
+  function setSync(live, text) { $('sync').classList.toggle('live', live); $('synctxt').textContent = text; }
+  function moneyInput(el) {
+    el.addEventListener('input', function () {
+      var d = digits(el.value).replace(/^0+(?=\d)/, '');
+      el.value = d ? Number(d).toLocaleString('id-ID') : '';
+    });
+  }
+  function preview() {
+    var amt = Number(digits($('f-amt').value)) || 0;
+    var next = curSaldo + (mode === 'in' ? amt : -amt);
+    $('prev').textContent = amt ? 'Saldo Cup menjadi ' + rp(next) : 'Saldo Cup sekarang ' + rp(curSaldo);
+  }
+
+  function render() {
+    var sorted = rows.slice().sort(function (a, b) {
+      if (a.tanggal !== b.tanggal) return a.tanggal < b.tanggal ? -1 : 1;
+      return (a.ts || 0) - (b.ts || 0);
+    });
+    var run = 0, tin = 0, tout = 0;
+    sorted.forEach(function (r) {
+      r.masuk = Number(r.masuk) || 0; r.keluar = Number(r.keluar) || 0;
+      tin += r.masuk; tout += r.keluar; run += r.masuk - r.keluar; r.sisa = run;
+    });
+    curSaldo = run; preview();
+    $('saldo').textContent = rp(run);
+    $('saldo').classList.toggle('neg', run < 0);
+    $('tin').textContent = rp(tin);
+    $('tout').textContent = rp(tout);
+    $('sub').textContent = loaded ? sorted.length + ' transaksi tercatat' : 'Memuat data…';
+
+    var tb = $('rows'); tb.textContent = '';
+    sorted.slice().reverse().forEach(function (r) {
+      var tr = document.createElement('tr');
+      tr.appendChild(td('date', fmtDate(r.tanggal)));
+      tr.appendChild(td('n in', r.masuk ? rp(r.masuk) : '-'));
+      tr.appendChild(td('n out', r.keluar ? rp(r.keluar) : '-'));
+      tr.appendChild(td('n bal', rp(r.sisa)));
+      tr.appendChild(td('ket', r.ket || ''));
+      if (canWrite) {
+        var c = document.createElement('td'), b = document.createElement('button');
+        b.type = 'button'; b.className = 'del' + (armed === r.id ? ' sure' : '');
+        b.textContent = armed === r.id ? 'Yakin hapus?' : 'Hapus';
+        b.addEventListener('click', function () { del(r.id); });
+        c.appendChild(b); tr.appendChild(c);
+      }
+      tb.appendChild(tr);
+    });
+    var e = $('empty');
+    e.hidden = sorted.length > 0;
+    if (!sorted.length) {
+      e.textContent = !loaded ? 'Memuat data…' : (canWrite ? 'Belum ada transaksi. Isi form di atas untuk mencatat saldo masuk atau keluar pertama.' : 'Belum ada transaksi yang dicatat.');
+    }
+    document.querySelector('.actcol').hidden = !canWrite;
+  }
+
+  function del(id) {
+    if (!col || !canWrite) return;
+    if (armed !== id) {
+      armed = id; clearTimeout(armTimer);
+      armTimer = setTimeout(function () { armed = null; render(); }, 3000);
+      render(); return;
+    }
+    armed = null; clearTimeout(armTimer);
+    col.doc(id).delete().catch(function () { setMsg('Gagal menghapus. Coba lagi.', true); });
+  }
+
+  function setMode(m) {
+    mode = m;
+    $('m-in').classList.toggle('on', m === 'in'); $('m-out').classList.toggle('on', m === 'out');
+    $('m-in').setAttribute('aria-pressed', String(m === 'in')); $('m-out').setAttribute('aria-pressed', String(m === 'out'));
+    $('f-amt').className = m;
+    $('lbl-amt').textContent = m === 'in' ? 'Jumlah saldo masuk (Rp)' : 'Jumlah saldo keluar (Rp)';
+    $('save').textContent = m === 'in' ? 'Tambah ke Saldo Cup' : 'Kurangi dari Saldo Cup';
+    preview();
+  }
+
+  function setupForm() {
+    if (formReady) return; formReady = true;
+    $('f-tgl').value = todayStr();
+    moneyInput($('f-amt'));
+    $('f-amt').addEventListener('input', preview);
+    $('m-in').addEventListener('click', function () { setMode('in'); });
+    $('m-out').addEventListener('click', function () { setMode('out'); });
+    setMode('in');
+    $('form').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var amt = Number(digits($('f-amt').value)) || 0, tgl = $('f-tgl').value;
+      if (!tgl) { setMsg('Isi tanggal transaksi.', true); return; }
+      if (!amt) { setMsg('Isi jumlah saldo.', true); return; }
+      var btn = $('save'); btn.disabled = true; setMsg('Menyimpan…');
+      col.add({ tanggal: tgl, masuk: mode === 'in' ? amt : 0, keluar: mode === 'out' ? amt : 0, ket: $('f-ket').value.trim(), ts: Date.now() })
+        .then(function () { $('f-amt').value = ''; $('f-ket').value = ''; preview(); setMsg('Tersimpan.'); })
+        .catch(function () { setMsg('Gagal menyimpan. Pastikan sudah masuk sebagai pengelola dan online.', true); })
+        .then(function () { btn.disabled = false; });
+    });
+  }
+
+  function applyRole(user) {
+    canWrite = !!user;
+    $('form').hidden = !canWrite;
+    $('viewonly').hidden = canWrite;
+    $('adminpill').hidden = !canWrite;
+    $('btn-logout').hidden = !canWrite;
+    $('btn-login').hidden = canWrite;
+    if (canWrite) { $('login').hidden = true; setupForm(); }
+    render();
+  }
+
+  render();
+
+  var cfg = window.FIREBASE_CONFIG;
+  if (!cfg || !cfg.apiKey || String(cfg.apiKey).indexOf('GANTI') === 0 || typeof firebase === 'undefined') {
+    $('setup').hidden = false; setSync(false, 'Belum terhubung');
+    $('btn-login').hidden = true;
+    $('sub').textContent = 'Menunggu pengaturan database';
+    return;
+  }
+
+  firebase.initializeApp(cfg);
+  var auth = firebase.auth(), fs = firebase.firestore();
+  col = fs.collection('kas');
+
+  $('btn-login').addEventListener('click', function () { $('login').hidden = !$('login').hidden; });
+  $('btn-logout').addEventListener('click', function () { auth.signOut(); });
+  $('login').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var go = $('l-go'), m = $('l-msg'); go.disabled = true; m.className = 'msg'; m.textContent = 'Masuk…';
+    auth.signInWithEmailAndPassword($('l-email').value.trim(), $('l-pass').value)
+      .then(function () { m.textContent = ''; $('l-pass').value = ''; })
+      .catch(function (e) {
+        m.className = 'msg err';
+        m.textContent = (e && (e.code === 'auth/invalid-credential' || e.code === 'auth/wrong-password' || e.code === 'auth/user-not-found' || e.code === 'auth/invalid-email'))
+          ? 'Email atau password salah.' : 'Gagal masuk. Periksa koneksi internet.';
+      })
+      .then(function () { go.disabled = false; });
+  });
+  auth.onAuthStateChanged(applyRole);
+
+  var timer = setTimeout(function () { if (!loaded) setSync(false, 'Belum terhubung'); }, 10000);
+  col.onSnapshot(function (snap) {
+    rows = snap.docs.map(function (d) { var o = d.data() || {}; o.id = d.id; return o; });
+    if (!snap.metadata.fromCache) { loaded = true; clearTimeout(timer); setSync(true, 'Tersinkron'); }
+    else if (!loaded) { setSync(false, 'Memeriksa…'); }
+    render();
+  }, function () {
+    clearTimeout(timer); setSync(false, 'Terputus');
+    $('empty').hidden = false; $('empty').textContent = 'Data tidak dapat dimuat. Muat ulang halaman.';
+  });
+
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
+})();
+</script>
+</body>
+</html>
