@@ -62,8 +62,8 @@ h1 { font-family: var(--font-head); font-size: 1.6rem; line-height: 1.15; margin
 .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .tabs button { background: var(--surface); color: var(--muted); border: 1px solid var(--line); padding: 12px 10px; }
 .tabs button.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-form { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-form h2 { font-family: var(--font-head); font-size: 1.05rem; margin: 0; }
+form, .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+form h2, .card h2 { font-family: var(--font-head); font-size: 1.05rem; margin: 0; }
 .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
 .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .field.wide { grid-column: 1 / -1; }
@@ -80,11 +80,12 @@ input.in { border-color: var(--in); } input.out { border-color: var(--out); }
 button { font: inherit; font-weight: 600; cursor: pointer; border-radius: 8px; border: 1px solid transparent; padding: 10px 18px; }
 .primary { background: var(--accent); color: var(--on-accent); }
 .primary:disabled { opacity: 0.6; cursor: default; }
+.ghost { background: var(--bg); color: var(--fg); border: 1px solid var(--line); }
 .msg { font-size: 0.85rem; color: var(--muted); }
 .msg.err { color: var(--out); }
 .notice { background: var(--out-bg); color: var(--out); border-radius: 10px; padding: 12px 14px; font-size: 0.9rem; }
 .tablebox { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; min-width: 640px; font-variant-numeric: tabular-nums; }
+table { border-collapse: collapse; width: 100%; min-width: 700px; font-variant-numeric: tabular-nums; }
 th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); font-weight: 600; white-space: nowrap; background: var(--surface); }
 td.n, th.n { text-align: right; white-space: nowrap; }
@@ -95,20 +96,33 @@ td.date { white-space: nowrap; }
 tr:last-child td { border-bottom: 0; }
 .badge { display: inline-block; font-size: 0.68rem; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: var(--gold-bg); color: var(--gold); margin-right: 6px; }
 .jenis-beli { color: var(--out); font-weight: 600; } .jenis-jual { color: var(--in); font-weight: 600; }
-.del { background: transparent; color: var(--muted); border-color: var(--line); padding: 4px 10px; font-size: 0.78rem; font-weight: 500; }
-.del.sure { background: var(--out); color: #fff; border-color: var(--out); }
 .empty { padding: 28px 16px; text-align: center; color: var(--muted); }
-.photo-pick { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.ghost { background: var(--bg); color: var(--fg); border: 1px solid var(--line); }
-.pv { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
-button.thumbbtn { padding: 0; border: 0; background: none; display: block; }
+.acts { display: flex; gap: 6px; flex-wrap: wrap; min-width: 150px; }
+.act { background: transparent; color: var(--fg); border: 1px solid var(--line); padding: 4px 10px; font-size: 0.78rem; font-weight: 500; }
+.act.wa { color: var(--in); border-color: var(--in); }
+.act.del.sure { background: var(--out); color: #fff; border-color: var(--out); }
+.act.del { color: var(--out); }
+.thumbs { display: flex; gap: 4px; flex-wrap: wrap; min-width: 96px; max-width: 150px; }
+button.thumbbtn { padding: 0; border: 0; background: none; display: block; position: relative; }
 .thumb { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); display: block; }
-#lb { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.88); display: flex; align-items: center; justify-content: center;
-  padding: max(16px, env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px)); }
+.more { position: absolute; inset: 0; border-radius: 6px; background: rgba(0,0,0,0.55); color: #fff; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; }
+.photo-pick { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.plist { display: flex; gap: 10px; flex-wrap: wrap; }
+.pitem { position: relative; }
+.pitem img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); display: block; }
+.pitem button { position: absolute; top: -8px; right: -8px; width: 24px; height: 24px; padding: 0; border-radius: 50%; background: var(--out); color: #fff; font-size: 0.85rem; line-height: 1; }
+#lb { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.9); display: flex; align-items: center; justify-content: center;
+  padding: max(56px, env(safe-area-inset-top, 0px)) 12px max(16px, env(safe-area-inset-bottom, 0px)); }
 #lb img { max-width: 100%; max-height: 100%; border-radius: 8px; }
-#lb button { position: absolute; top: max(12px, env(safe-area-inset-top, 0px)); right: 12px; background: #ffffff; color: #111111; }
-.importbox { background: var(--gold-bg); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
-.importbox strong { color: var(--gold); }
+#lb button { position: absolute; background: #ffffff; color: #111111; padding: 8px 14px; }
+#lb-x { top: max(12px, env(safe-area-inset-top, 0px)); right: 12px; }
+#lb-p { left: 8px; top: 50%; } #lb-n { right: 8px; top: 50%; }
+#lb-c { position: absolute; top: max(18px, env(safe-area-inset-top, 0px)); left: 16px; color: #fff; font-size: 0.9rem; }
+#ed { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,0.5); overflow-y: auto;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+#ed .card { max-width: 560px; margin: 0 auto; }
+#toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(20px, env(safe-area-inset-bottom, 0px)); z-index: 70;
+  background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 0.88rem; max-width: 92vw; }
 [hidden] { display: none !important; }
 </style>
 </head>
@@ -171,13 +185,12 @@ button.thumbbtn { padding: 0; border: 0; background: none; display: block; }
         <div class="field"><label for="f-amt" id="lbl-amt">Jumlah saldo masuk (Rp)</label><input id="f-amt" class="in" type="text" inputmode="numeric" placeholder="0"></div>
         <div class="field wide"><label for="f-ket">Keterangan</label><input id="f-ket" type="text" maxlength="200" placeholder="Contoh: iuran peserta, beli piala"></div>
         <div class="field wide">
-          <label for="foto-btn">Foto bukti (opsional)</label>
+          <label for="f-btn">Foto bukti (opsional, bisa lebih dari satu)</label>
           <div class="photo-pick">
-            <button type="button" class="ghost" id="foto-btn">Pilih atau ambil foto</button>
-            <input id="f-foto" type="file" accept="image/*" hidden>
-            <img class="pv" id="foto-pv" alt="Foto bukti" hidden>
-            <button type="button" class="ghost" id="foto-del" hidden>Hapus foto</button>
-            <span class="msg" id="foto-msg" role="status"></span>
+            <button type="button" class="ghost" id="f-btn">Pilih atau ambil foto</button>
+            <input id="f-in" type="file" accept="image/*" multiple hidden>
+            <div class="plist" id="f-list"></div>
+            <span class="msg" id="f-msg" role="status"></span>
           </div>
         </div>
         <div class="field wide"><span class="prev" id="prev" aria-live="polite"></span></div>
@@ -188,16 +201,11 @@ button.thumbbtn { padding: 0; border: 0; background: none; display: block; }
       </div>
     </form>
 
-    <div class="importbox" id="importbox" hidden>
-      <div><strong>Impor catatan UANG CUP</strong><br><span class="msg">Memasukkan 36 transaksi kas dan 2 pembelian emas dari catatan lama (Agustus 2024 sampai Oktober 2026). Cukup sekali. Tombol ini hilang setelah impor.</span></div>
-      <div class="actions"><button class="primary" id="imp-go" type="button">Impor sekarang</button><span class="msg" id="imp-msg" role="status"></span></div>
-    </div>
-
     <section class="tablebox" aria-label="Tabel laporan kas cup">
       <table>
         <thead>
           <tr>
-            <th>Tanggal</th><th class="n">Saldo masuk</th><th class="n">Saldo keluar</th><th class="n">Sisa saldo</th><th>Keterangan</th><th>Foto</th><th class="actcol" hidden></th>
+            <th>Tanggal</th><th class="n">Saldo masuk</th><th class="n">Saldo keluar</th><th class="n">Sisa saldo</th><th>Keterangan</th><th>Foto</th><th>Aksi</th>
           </tr>
         </thead>
         <tbody id="rows"></tbody>
@@ -219,7 +227,16 @@ button.thumbbtn { padding: 0; border: 0; background: none; display: block; }
         <div class="field"><label for="e-tgl">Tanggal transaksi</label><input id="e-tgl" type="date" required></div>
         <div class="field"><label for="e-gram">Berat emas (mayam)</label><input id="e-gram" type="text" inputmode="decimal" placeholder="0"></div>
         <div class="field"><label for="e-uang" id="lbl-uang">Uang pembelian (Rp)</label><input id="e-uang" type="text" inputmode="numeric" placeholder="0"></div>
-        <div class="field wide"><label for="e-ket">Keterangan</label><input id="e-ket" type="text" maxlength="200" placeholder="Contoh: emas batangan, toko, kadar"></div>
+        <div class="field wide"><label for="e-ket">Keterangan</label><input id="e-ket" type="text" maxlength="200" placeholder="Contoh: kalung, gelang, toko, kadar"></div>
+        <div class="field wide">
+          <label for="g-btn">Foto emas atau nota (opsional, bisa lebih dari satu)</label>
+          <div class="photo-pick">
+            <button type="button" class="ghost" id="g-btn">Pilih atau ambil foto</button>
+            <input id="g-in" type="file" accept="image/*" multiple hidden>
+            <div class="plist" id="g-list"></div>
+            <span class="msg" id="g-msg" role="status"></span>
+          </div>
+        </div>
         <div class="field wide"><span class="prev" id="eprev" aria-live="polite"></span></div>
       </div>
       <div class="actions">
@@ -232,7 +249,7 @@ button.thumbbtn { padding: 0; border: 0; background: none; display: block; }
       <table>
         <thead>
           <tr>
-            <th>Tanggal</th><th>Jenis</th><th class="n">Berat</th><th class="n">Total uang</th><th class="n">Harga per mayam</th><th class="n">Saldo emas</th><th>Keterangan</th><th class="eactcol" hidden></th>
+            <th>Tanggal</th><th>Jenis</th><th class="n">Berat</th><th class="n">Total uang</th><th class="n">Harga per mayam</th><th class="n">Saldo emas</th><th>Keterangan</th><th>Foto</th><th>Aksi</th>
           </tr>
         </thead>
         <tbody id="erows"></tbody>
@@ -242,10 +259,46 @@ button.thumbbtn { padding: 0; border: 0; background: none; display: block; }
   </div>
 </div>
 
+<div id="ed" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="ed-title">
+    <h2 id="ed-title">Edit transaksi</h2>
+    <div class="seg" role="group" aria-label="Jenis transaksi">
+      <button type="button" class="in on" id="ed-a" aria-pressed="true">Masuk</button>
+      <button type="button" class="out" id="ed-b" aria-pressed="false">Keluar</button>
+    </div>
+    <div class="fields">
+      <div class="field"><label for="ed-tgl">Tanggal transaksi</label><input id="ed-tgl" type="date" required></div>
+      <div class="field" id="ed-gram-box"><label for="ed-gram">Berat emas (mayam)</label><input id="ed-gram" type="text" inputmode="decimal" placeholder="0"></div>
+      <div class="field"><label for="ed-amt" id="ed-lbl-amt">Jumlah (Rp)</label><input id="ed-amt" type="text" inputmode="numeric" placeholder="0"></div>
+      <div class="field wide"><label for="ed-ket">Keterangan</label><input id="ed-ket" type="text" maxlength="200"></div>
+      <div class="field wide">
+        <label for="ed-btn">Foto (bisa lebih dari satu)</label>
+        <div class="photo-pick">
+          <button type="button" class="ghost" id="ed-btn">Tambah foto atau kamera</button>
+          <input id="ed-in" type="file" accept="image/*" multiple hidden>
+          <div class="plist" id="ed-list"></div>
+          <span class="msg" id="ed-msg" role="status"></span>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="ed-save" type="button">Simpan perubahan</button>
+      <button class="ghost" id="ed-cancel" type="button">Batal</button>
+      <span class="msg" id="ed-err" role="status"></span>
+    </div>
+  </div>
+</div>
+
 <div id="lb" hidden>
+  <span id="lb-c"></span>
   <button type="button" id="lb-x">Tutup</button>
+  <button type="button" id="lb-p" aria-label="Foto sebelumnya">&lsaquo;</button>
+  <button type="button" id="lb-n" aria-label="Foto berikutnya">&rsaquo;</button>
   <img id="lb-img" alt="Foto bukti">
 </div>
+
+<input id="row-file" type="file" accept="image/*" multiple hidden>
+<div id="toast" role="status" hidden></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -257,11 +310,8 @@ button.thumbbtn { padding: 0; border: 0; background: none; display: block; }
   var rowsKas = [], rowsEmas = [], canWrite = false, colKas = null, colEmas = null;
   var loadedKas = false, loadedEmas = false, emasDenied = false;
   var armed = null, armTimer = null, curSaldo = 0, curEmas = 0;
-  var mode = 'in', emode = 'beli', formReady = false, foto = '', fotoBusy = false;
-  // Catatan lama. Kolom "gram" di database menyimpan angka dalam satuan mayam.
-  var IMPORT = {"kas":[["2024-08-13",7000000,0,"TF dari cup"],["2024-08-16",0,500000,"TF an/SUP (Cash Ringgit sm tmn cup)"],["2024-08-28",0,1000000,"Untuk nyak"],["2024-08-28",0,1000000,"Untuk Ummi"],["2024-10-02",15000000,0,"TF dari cup"],["2025-02-11",10000000,0,"TF dari cup"],["2025-02-05",0,1500000,"Beli tiket plg cup"],["2025-02-16",0,2500000,"Tarek Cash"],["2025-02-16",0,3100000,"Beli tiket balek"],["2025-02-18",0,3000000,"Tarek Cash"],["2025-03-16",0,1200000,"Kasi uang Agil+icha + Dek Upa + Mak Nur"],["2025-11-09",0,1400000,"Beli tiket plg cup"],["2025-11-14",1400000,0,"TF balek uang tiket"],["2025-12-03",80000000,0,"TF dari cup"],["2025-12-04",0,4000000,"TF ke Aan"],["2025-12-04",0,4000000,"Amanah TF ke ummi"],["2025-12-09",8030000,0,"TF dari cup"],["2025-12-22",16230000,0,"TF dari cup"],["2026-01-20",8500000,0,"TF dari cup"],["2026-01-20",0,2000000,"Amanah TF ke ummi"],["2026-01-20",0,100000,"Dek Abi"],["2026-01-20",0,100000,"Safa"],["2026-01-20",0,200000,"Filzah"],["2026-03-11",5000000,0,"TF dari cup"],["2026-03-11",0,420000,"Amanah tuk Nyak dr kwn cup"],["2026-03-12",0,1000000,"Amanah tuk Ummi"],["2026-03-12",0,200000,"Safa"],["2026-03-12",0,200000,"Filzah"],["2026-03-12",0,200000,"Abbi"],["2026-03-29",0,1000000,"QRIS DANA Agil"],["2026-10-11",1300000,0,"TF dari cup"],["2026-10-12",0,500000,"Amanah tuk Ummi"],["2026-10-12",0,500000,"Amanah tuk Nyak"],["2026-10-12",0,100000,"Safa"],["2026-10-12",0,100000,"Filzah"],["2026-10-12",0,100000,"Abbi"]],"emas":[["2026-07-01","beli",10.25,72400000,"Kalung"],["2026-07-20","beli",5.1,35000000,"Gelang"]]};
-  var IMP_BASE = 1735689600000;
-  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+  var mode = 'in', emode = 'beli', formReady = false;
+  var MAX_FOTO = 6, MAX_TOTAL = 800000;
 
   function num(x) { return Number(x) || 0; }
   function r3(x) { return Math.round(x * 1000) / 1000; }
@@ -291,11 +341,390 @@ button.thumbbtn { padding: 0; border: 0; background: none; display: block; }
       el.value = d ? Number(d).toLocaleString('id-ID') : '';
     });
   }
+  function gramInput(el, cb) {
+    el.addEventListener('input', function () {
+      var m = el.value.replace(/[^\d.,]/g, '').match(/^(\d*)([.,]?)(\d{0,3})/);
+      el.value = m ? m[1] + m[2] + m[3] : '';
+      if (cb) cb();
+    });
+  }
   function byDate(a, b) {
     if (a.tanggal !== b.tanggal) return a.tanggal < b.tanggal ? -1 : 1;
     return (a.ts || 0) - (b.ts || 0);
   }
+  var toastTimer = null;
+  function toast(t) {
+    var e = $('toast'); e.textContent = t; e.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { e.hidden = true; }, 3500);
+  }
 
+  /* ---------- Foto ---------- */
+  function isImg(s) { return typeof s === 'string' && s.indexOf('data:image/') === 0; }
+  function fotosOf(r) {
+    if (Array.isArray(r.fotos)) return r.fotos.filter(isImg);
+    return isImg(r.foto) ? [r.foto] : [];
+  }
+  function sizeOf(a) { return a.reduce(function (n, x) { return n + x.length; }, 0); }
+
+  function compressImage(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        var max = 800, q = 0.7, out = '';
+        for (var i = 0; i < 6; i++) {
+          var s = Math.min(1, max / Math.max(img.width, img.height));
+          var cv = document.createElement('canvas');
+          cv.width = Math.max(1, Math.round(img.width * s)); cv.height = Math.max(1, Math.round(img.height * s));
+          cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+          out = cv.toDataURL('image/jpeg', q);
+          if (out.length < 130000) break;
+          q = Math.max(0.4, q - 0.1); max = Math.round(max * 0.85);
+        }
+        if (out.length > 300000) reject(new Error('big')); else resolve(out);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('bad')); };
+      img.src = url;
+    });
+  }
+
+  function addFiles(fileList, existing, say) {
+    var files = [].slice.call(fileList), out = [], p = Promise.resolve();
+    files.forEach(function (f) {
+      p = p.then(function () {
+        if (existing.length + out.length >= MAX_FOTO) { say('Maksimal ' + MAX_FOTO + ' foto per transaksi.'); return; }
+        return compressImage(f).then(function (d) {
+          if (sizeOf(existing) + sizeOf(out) + d.length > MAX_TOTAL) { say('Total ukuran foto terlalu besar. Hapus sebagian foto dulu.'); return; }
+          out.push(d);
+        }).catch(function () { say('Ada foto yang tidak bisa diproses.'); });
+      });
+    });
+    return p.then(function () { return out; });
+  }
+
+  function makePicker(p) {
+    var items = [], busy = false;
+    var btn = $(p + '-btn'), inp = $(p + '-in'), list = $(p + '-list'), msg = $(p + '-msg');
+    function draw(note) {
+      list.textContent = '';
+      items.forEach(function (d, i) {
+        var w = document.createElement('div'); w.className = 'pitem';
+        var im = document.createElement('img'); im.src = d; im.alt = 'Foto ' + (i + 1);
+        var x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Hapus foto ' + (i + 1));
+        x.addEventListener('click', function () { items.splice(i, 1); draw(); });
+        w.appendChild(im); w.appendChild(x); list.appendChild(w);
+      });
+      msg.className = 'msg' + (note ? ' err' : '');
+      msg.textContent = note || (items.length ? items.length + ' foto' : '');
+    }
+    btn.addEventListener('click', function () { inp.click(); });
+    inp.addEventListener('change', function () {
+      var fl = inp.files; if (!fl || !fl.length) return;
+      var note = ''; busy = true; msg.className = 'msg'; msg.textContent = 'Memproses foto…';
+      addFiles(fl, items, function (t) { note = t; }).then(function (n) { items = items.concat(n); draw(note); })
+        .then(function () { busy = false; inp.value = ''; });
+    });
+    return {
+      get: function () { return items.slice(); },
+      set: function (a) { items = a.slice(); draw(); },
+      clear: function () { items = []; draw(); },
+      busy: function () { return busy; }
+    };
+  }
+
+  /* ---------- Lightbox ---------- */
+  var lbList = [], lbIdx = 0;
+  function lbShow() {
+    $('lb-img').src = lbList[lbIdx];
+    $('lb-c').textContent = (lbIdx + 1) + ' / ' + lbList.length;
+    $('lb-p').hidden = $('lb-n').hidden = lbList.length < 2;
+  }
+  function openLb(list, i) { lbList = list; lbIdx = i; lbShow(); $('lb').hidden = false; }
+  function closeLb() { $('lb').hidden = true; $('lb-img').removeAttribute('src'); }
+  $('lb-x').addEventListener('click', closeLb);
+  $('lb-p').addEventListener('click', function () { lbIdx = (lbIdx + lbList.length - 1) % lbList.length; lbShow(); });
+  $('lb-n').addEventListener('click', function () { lbIdx = (lbIdx + 1) % lbList.length; lbShow(); });
+  $('lb').addEventListener('click', function (e) { if (e.target === $('lb')) closeLb(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeLb(); closeEdit(); } });
+
+  /* ---------- Bagikan WA ---------- */
+  function dataUrlToFile(d, name) {
+    var parts = d.split(','), bin = atob(parts[1]), n = bin.length, u = new Uint8Array(n);
+    for (var i = 0; i < n; i++) u[i] = bin.charCodeAt(i);
+    return new File([u], name, { type: 'image/jpeg' });
+  }
+  function shareWA(text, fotos) {
+    try {
+      if (fotos.length && navigator.canShare && navigator.share) {
+        var files = fotos.map(function (d, i) { return dataUrlToFile(d, 'foto-' + (i + 1) + '.jpg'); });
+        if (navigator.canShare({ files: files })) {
+          navigator.share({ text: text, files: files }).catch(function () {});
+          return;
+        }
+      }
+    } catch (e) {}
+    var w = window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+    if (!w) location.href = 'https://wa.me/?text=' + encodeURIComponent(text);
+  }
+  function textKas(e) {
+    var t = '*Laporan Kas Cup*\nTanggal: ' + fmtDate(e.tanggal) + '\n';
+    t += (e.masuk ? 'Saldo masuk: ' + rp(e.masuk) : 'Saldo keluar: ' + rp(e.keluar)) + '\n';
+    if (e.ket) t += 'Keterangan: ' + e.ket + '\n';
+    return t + 'Sisa saldo: ' + rp(e.sisa);
+  }
+  function textEmas(r, sisaCup) {
+    var beli = r.jenis === 'beli', gm = num(r.gram), uang = num(r.uang);
+    var t = '*Laporan Kas Cup (Emas)*\nTanggal: ' + fmtDate(r.tanggal) + '\n' + (beli ? 'Beli emas ' : 'Jual emas ') + fmtGram(gm) + '\n';
+    t += 'Uang: ' + rp(uang) + '\n';
+    if (gm) t += 'Harga per mayam: ' + rp(Math.round(uang / gm)) + '\n';
+    if (r.ket) t += 'Keterangan: ' + r.ket + '\n';
+    t += 'Saldo emas: ' + fmtGram(r.saldoEmas || 0);
+    if (sisaCup !== undefined) t += '\nSisa saldo kas: ' + rp(sisaCup);
+    return t;
+  }
+
+  /* ---------- Render ---------- */
+  function setTab(t) {
+    $('panel-kas').hidden = t !== 'kas';
+    $('panel-emas').hidden = t !== 'emas';
+    $('tab-kas').classList.toggle('on', t === 'kas');
+    $('tab-emas').classList.toggle('on', t === 'emas');
+    $('tab-kas').setAttribute('aria-pressed', String(t === 'kas'));
+    $('tab-emas').setAttribute('aria-pressed', String(t === 'emas'));
+  }
+
+  function actBtn(label, cls, fn) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'act ' + (cls || ''); b.textContent = label;
+    b.addEventListener('click', fn);
+    return b;
+  }
+  function actions(kind, id, fotos, waText) {
+    var box = document.createElement('div'); box.className = 'acts';
+    if (canWrite) {
+      box.appendChild(actBtn('Edit', '', function () { openEdit(kind, id); }));
+      box.appendChild(actBtn('Foto', '', function () { pendingRow = { kind: kind, id: id }; $('row-file').click(); }));
+    }
+    box.appendChild(actBtn('WA', 'wa', function () { shareWA(waText, fotos); }));
+    if (canWrite) {
+      var key = kind + ':' + id, sure = armed === key;
+      box.appendChild(actBtn(sure ? 'Yakin hapus?' : 'Hapus', 'del' + (sure ? ' sure' : ''), function () { del(kind, id); }));
+    }
+    return box;
+  }
+  function thumbsCell(fotos) {
+    var c = document.createElement('td');
+    if (!fotos.length) { c.textContent = '-'; return c; }
+    var box = document.createElement('div'); box.className = 'thumbs';
+    fotos.slice(0, 3).forEach(function (d, i) {
+      var b = document.createElement('button'), im = document.createElement('img');
+      b.type = 'button'; b.className = 'thumbbtn'; b.setAttribute('aria-label', 'Lihat foto ' + (i + 1));
+      im.className = 'thumb'; im.alt = 'Foto ' + (i + 1); im.src = d; b.appendChild(im);
+      if (i === 2 && fotos.length > 3) { var m = document.createElement('span'); m.className = 'more'; m.textContent = '+' + (fotos.length - 2); b.appendChild(m); }
+      b.addEventListener('click', function () { openLb(fotos, i); });
+      box.appendChild(b);
+    });
+    c.appendChild(box);
+    return c;
+  }
+
+  function render() {
+    var ev = [];
+    rowsKas.forEach(function (r) {
+      ev.push({ type: 'kas', id: r.id, tanggal: r.tanggal, ts: r.ts, masuk: num(r.masuk), keluar: num(r.keluar), ket: r.ket || '', fotos: fotosOf(r) });
+    });
+    rowsEmas.forEach(function (r) {
+      var beli = r.jenis === 'beli', uang = num(r.uang);
+      ev.push({ type: 'emas', id: r.id, tanggal: r.tanggal, ts: r.ts, masuk: beli ? 0 : uang, keluar: beli ? uang : 0, jenis: r.jenis, raw: r,
+        fotos: fotosOf(r), ket: (beli ? 'Beli emas ' : 'Jual emas ') + fmtGram(num(r.gram)) + (r.ket ? ' · ' + r.ket : '') });
+    });
+    ev.sort(byDate);
+    var run = 0, kasIn = 0, kasOut = 0, buyRp = 0, sellRp = 0, sisaEmasRow = {};
+    ev.forEach(function (e) {
+      run += e.masuk - e.keluar; e.sisa = run;
+      if (e.type === 'kas') { kasIn += e.masuk; kasOut += e.keluar; }
+      else { sisaEmasRow[e.id] = run; if (e.jenis === 'beli') buyRp += e.keluar; else sellRp += e.masuk; }
+    });
+    curSaldo = run;
+
+    var eg = rowsEmas.slice().sort(byDate), g = 0;
+    eg.forEach(function (r) {
+      var gm = num(r.gram);
+      g = r3(r.jenis === 'beli' ? g + gm : g - gm); r.saldoEmas = g;
+    });
+    curEmas = g;
+    if (formReady) { preview(); epreview(); }
+
+    $('saldo').textContent = rp(run);
+    $('saldo').classList.toggle('neg', run < 0);
+    $('tin').textContent = rp(kasIn);
+    $('tout').textContent = rp(kasOut);
+    $('temas').textContent = fmtGram(g);
+    var brk = $('brk');
+    brk.hidden = !rowsEmas.length;
+    if (rowsEmas.length) brk.textContent = 'Kas ' + rp(kasIn - kasOut) + ' · Beli emas -' + rp(buyRp) + ' · Jual emas +' + rp(sellRp);
+    $('sub').textContent = loadedKas ? (rowsKas.length + ' transaksi kas, ' + rowsEmas.length + ' transaksi emas') : 'Memuat data…';
+
+    var tb = $('rows'); tb.textContent = '';
+    ev.slice().reverse().forEach(function (e) {
+      var tr = document.createElement('tr');
+      tr.appendChild(td('date', fmtDate(e.tanggal)));
+      tr.appendChild(td('n in', e.masuk ? rp(e.masuk) : '-'));
+      tr.appendChild(td('n out', e.keluar ? rp(e.keluar) : '-'));
+      tr.appendChild(td('n bal', rp(e.sisa)));
+      var kc = document.createElement('td'); kc.className = 'ket';
+      if (e.type === 'emas') { var bd = document.createElement('span'); bd.className = 'badge'; bd.textContent = 'Emas'; kc.appendChild(bd); }
+      kc.appendChild(document.createTextNode(e.ket));
+      tr.appendChild(kc);
+      tr.appendChild(thumbsCell(e.fotos));
+      var ac = document.createElement('td');
+      if (e.type === 'kas') ac.appendChild(actions('k', e.id, e.fotos, textKas(e)));
+      else ac.appendChild(actions('e', e.id, e.fotos, textEmas(e.raw, e.sisa)));
+      tr.appendChild(ac);
+      tb.appendChild(tr);
+    });
+    var em = $('empty');
+    em.hidden = ev.length > 0;
+    if (!ev.length) em.textContent = !loadedKas ? 'Memuat data…' : (canWrite ? 'Belum ada transaksi. Isi form di atas untuk mencatat saldo masuk atau keluar pertama.' : 'Belum ada transaksi yang dicatat.');
+
+    var etb = $('erows'); etb.textContent = '';
+    eg.slice().reverse().forEach(function (r) {
+      var beli = r.jenis === 'beli', gm = num(r.gram), uang = num(r.uang), fotos = fotosOf(r);
+      var tr = document.createElement('tr');
+      tr.appendChild(td('date', fmtDate(r.tanggal)));
+      tr.appendChild(td(beli ? 'jenis-beli' : 'jenis-jual', beli ? 'Beli' : 'Jual'));
+      tr.appendChild(td('n', fmtGram(gm)));
+      tr.appendChild(td('n ' + (beli ? 'out' : 'in'), (beli ? '-' : '+') + rp(uang)));
+      tr.appendChild(td('n', gm ? rp(Math.round(uang / gm)) : '-'));
+      tr.appendChild(td('n bal', fmtGram(r.saldoEmas)));
+      tr.appendChild(td('ket', r.ket || ''));
+      tr.appendChild(thumbsCell(fotos));
+      var ac = document.createElement('td');
+      ac.appendChild(actions('e', r.id, fotos, textEmas(r, sisaEmasRow[r.id])));
+      tr.appendChild(ac);
+      etb.appendChild(tr);
+    });
+    var ee = $('eempty');
+    ee.hidden = eg.length > 0;
+    if (!eg.length) ee.textContent = emasDenied ? 'Data emas tidak dapat dimuat.' : (!loadedEmas ? 'Memuat data…' : (canWrite ? 'Belum ada transaksi emas. Isi form di atas untuk mencatat pembelian atau penjualan pertama.' : 'Belum ada transaksi emas yang dicatat.'));
+    $('emas-notice').hidden = !emasDenied;
+  }
+
+  /* ---------- Hapus ---------- */
+  function del(kind, id) {
+    var col = kind === 'k' ? colKas : colEmas, key = kind + ':' + id;
+    if (!col || !canWrite) return;
+    if (armed !== key) {
+      armed = key; clearTimeout(armTimer);
+      armTimer = setTimeout(function () { armed = null; render(); }, 3000);
+      render(); return;
+    }
+    armed = null; clearTimeout(armTimer);
+    col.doc(id).delete().then(function () { toast('Transaksi dihapus.'); })
+      .catch(function () { toast('Gagal menghapus. Coba lagi.'); });
+  }
+
+  /* ---------- Tambah foto ke baris ---------- */
+  var pendingRow = null;
+  function findRow(kind, id) {
+    var arr = kind === 'k' ? rowsKas : rowsEmas;
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i];
+    return null;
+  }
+  function fotoPatch(r, fotos) {
+    var p = { fotos: fotos };
+    if (r.foto !== undefined) p.foto = firebase.firestore.FieldValue.delete();
+    return p;
+  }
+  $('row-file').addEventListener('change', function () {
+    var inp = this, fl = inp.files, tgt = pendingRow; pendingRow = null;
+    if (!fl || !fl.length || !tgt || !canWrite) { inp.value = ''; return; }
+    var r = findRow(tgt.kind, tgt.id); if (!r) { inp.value = ''; return; }
+    var existing = fotosOf(r), note = '';
+    toast('Memproses foto…');
+    addFiles(fl, existing, function (t) { note = t; }).then(function (n) {
+      inp.value = '';
+      if (!n.length) { toast(note || 'Tidak ada foto yang ditambahkan.'); return; }
+      var col = tgt.kind === 'k' ? colKas : colEmas;
+      return col.doc(tgt.id).update(fotoPatch(r, existing.concat(n)))
+        .then(function () { toast(n.length + ' foto ditambahkan.' + (note ? ' ' + note : '')); })
+        .catch(function () { toast('Gagal menyimpan foto. Pastikan online dan sudah masuk sebagai pengelola.'); });
+    });
+  });
+
+  /* ---------- Edit ---------- */
+  var edPicker = null, edState = null, edMode = 'in';
+  function validEmas(list) {
+    var s = list.slice().sort(byDate), g = 0;
+    for (var i = 0; i < s.length; i++) {
+      g = r3(g + (s[i].jenis === 'beli' ? 1 : -1) * num(s[i].gram));
+      if (g < -0.0005) return false;
+    }
+    return true;
+  }
+  function setEdMode(m) {
+    edMode = m;
+    var kas = edState && edState.kind === 'k';
+    var a = $('ed-a'), b = $('ed-b');
+    a.className = (kas ? 'in' : 'out') + (m === (kas ? 'in' : 'beli') ? ' on' : '');
+    b.className = (kas ? 'out' : 'in') + (m === (kas ? 'out' : 'jual') ? ' on' : '');
+    a.setAttribute('aria-pressed', String(a.classList.contains('on')));
+    b.setAttribute('aria-pressed', String(b.classList.contains('on')));
+    $('ed-lbl-amt').textContent = kas ? (m === 'in' ? 'Jumlah saldo masuk (Rp)' : 'Jumlah saldo keluar (Rp)')
+      : (m === 'beli' ? 'Uang pembelian (Rp)' : 'Uang hasil penjualan (Rp)');
+  }
+  function openEdit(kind, id) {
+    var r = findRow(kind, id); if (!r || !canWrite) return;
+    edState = { kind: kind, id: id };
+    var kas = kind === 'k';
+    $('ed-title').textContent = kas ? 'Edit transaksi kas' : 'Edit transaksi emas';
+    $('ed-a').textContent = kas ? '+ Saldo masuk' : 'Beli emas';
+    $('ed-b').textContent = kas ? '− Saldo keluar' : 'Jual emas';
+    $('ed-gram-box').hidden = kas;
+    $('ed-tgl').value = r.tanggal || todayStr();
+    $('ed-ket').value = r.ket || '';
+    if (kas) {
+      var masuk = num(r.masuk), keluar = num(r.keluar);
+      setEdMode(keluar > 0 && !masuk ? 'out' : 'in');
+      var amt = masuk || keluar;
+      $('ed-amt').value = amt ? amt.toLocaleString('id-ID') : '';
+    } else {
+      setEdMode(r.jenis === 'jual' ? 'jual' : 'beli');
+      $('ed-gram').value = String(num(r.gram) || '').replace('.', ',');
+      $('ed-amt').value = num(r.uang) ? num(r.uang).toLocaleString('id-ID') : '';
+    }
+    edPicker.set(fotosOf(r));
+    $('ed-err').textContent = '';
+    $('ed-save').disabled = false;
+    $('ed').hidden = false;
+  }
+  function closeEdit() { $('ed').hidden = true; edState = null; }
+  function saveEdit() {
+    if (!edState || !canWrite) return;
+    if (edPicker.busy()) { setMsg('ed-err', 'Tunggu foto selesai diproses.', true); return; }
+    var kas = edState.kind === 'k', r = findRow(edState.kind, edState.id); if (!r) { closeEdit(); return; }
+    var tgl = $('ed-tgl').value, amt = Number(digits($('ed-amt').value)) || 0, ket = $('ed-ket').value.trim(), data;
+    if (!tgl) { setMsg('ed-err', 'Isi tanggal transaksi.', true); return; }
+    if (!amt) { setMsg('ed-err', 'Isi jumlah uang.', true); return; }
+    if (kas) {
+      data = { tanggal: tgl, masuk: edMode === 'in' ? amt : 0, keluar: edMode === 'out' ? amt : 0, ket: ket };
+    } else {
+      var gm = parseGram($('ed-gram').value);
+      if (!gm) { setMsg('ed-err', 'Isi berat emas dalam mayam.', true); return; }
+      data = { tanggal: tgl, jenis: edMode, gram: gm, uang: amt, ket: ket };
+      var test = rowsEmas.map(function (x) { return x.id === r.id ? { id: x.id, tanggal: tgl, ts: x.ts, jenis: edMode, gram: gm } : x; });
+      if (!validEmas(test)) { setMsg('ed-err', 'Saldo emas akan menjadi minus. Periksa berat atau jenis transaksi.', true); return; }
+    }
+    var p = fotoPatch(r, edPicker.get());
+    Object.keys(p).forEach(function (k) { data[k] = p[k]; });
+    var btn = $('ed-save'); btn.disabled = true; setMsg('ed-err', 'Menyimpan…');
+    (kas ? colKas : colEmas).doc(edState.id).update(data)
+      .then(function () { closeEdit(); toast('Perubahan disimpan.'); })
+      .catch(function () { setMsg('ed-err', 'Gagal menyimpan. Pastikan online dan sudah masuk sebagai pengelola.', true); btn.disabled = false; });
+  }
+
+  /* ---------- Form tambah ---------- */
+  var pickKas = null, pickEmas = null;
   function preview() {
     var amt = Number(digits($('f-amt').value)) || 0;
     var next = curSaldo + (mode === 'in' ? amt : -amt);
@@ -311,166 +740,6 @@ button.thumbbtn { padding: 0; border: 0; background: none; display: block; }
       $('eprev').textContent = 'Saldo emas sekarang ' + fmtGram(curEmas) + ' · Saldo Cup ' + rp(curSaldo);
     }
   }
-
-  function compressImage(file) {
-    return new Promise(function (resolve, reject) {
-      var url = URL.createObjectURL(file), img = new Image();
-      img.onload = function () {
-        URL.revokeObjectURL(url);
-        var max = 900, q = 0.7, out = '';
-        for (var i = 0; i < 6; i++) {
-          var s = Math.min(1, max / Math.max(img.width, img.height));
-          var cv = document.createElement('canvas');
-          cv.width = Math.max(1, Math.round(img.width * s)); cv.height = Math.max(1, Math.round(img.height * s));
-          cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-          out = cv.toDataURL('image/jpeg', q);
-          if (out.length < 200000) break;
-          q = Math.max(0.4, q - 0.1); max = Math.round(max * 0.85);
-        }
-        if (out.length > 600000) reject(new Error('big')); else resolve(out);
-      };
-      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('bad')); };
-      img.src = url;
-    });
-  }
-  function clearFoto() {
-    foto = ''; $('foto-pv').hidden = true; $('foto-pv').removeAttribute('src');
-    $('foto-del').hidden = true; $('foto-msg').textContent = '';
-  }
-  function openLb(src) { $('lb-img').src = src; $('lb').hidden = false; }
-  function closeLb() { $('lb').hidden = true; $('lb-img').removeAttribute('src'); }
-  $('lb').addEventListener('click', closeLb);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
-
-  function setTab(t) {
-    $('panel-kas').hidden = t !== 'kas';
-    $('panel-emas').hidden = t !== 'emas';
-    $('tab-kas').classList.toggle('on', t === 'kas');
-    $('tab-emas').classList.toggle('on', t === 'emas');
-    $('tab-kas').setAttribute('aria-pressed', String(t === 'kas'));
-    $('tab-emas').setAttribute('aria-pressed', String(t === 'emas'));
-  }
-
-  function delBtn(key, onGo) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'del' + (armed === key ? ' sure' : '');
-    b.textContent = armed === key ? 'Yakin hapus?' : 'Hapus';
-    b.addEventListener('click', onGo);
-    return b;
-  }
-
-  function render() {
-    var ev = [];
-    rowsKas.forEach(function (r) {
-      ev.push({ type: 'kas', id: r.id, tanggal: r.tanggal, ts: r.ts, masuk: num(r.masuk), keluar: num(r.keluar), ket: r.ket || '', foto: r.foto });
-    });
-    rowsEmas.forEach(function (r) {
-      var beli = r.jenis === 'beli', uang = num(r.uang);
-      ev.push({ type: 'emas', id: r.id, tanggal: r.tanggal, ts: r.ts, masuk: beli ? 0 : uang, keluar: beli ? uang : 0, jenis: r.jenis,
-        ket: (beli ? 'Beli emas ' : 'Jual emas ') + fmtGram(num(r.gram)) + (r.ket ? ' · ' + r.ket : '') });
-    });
-    ev.sort(byDate);
-    var run = 0, kasIn = 0, kasOut = 0, buyRp = 0, sellRp = 0;
-    ev.forEach(function (e) {
-      run += e.masuk - e.keluar; e.sisa = run;
-      if (e.type === 'kas') { kasIn += e.masuk; kasOut += e.keluar; }
-      else if (e.jenis === 'beli') buyRp += e.keluar; else sellRp += e.masuk;
-    });
-    curSaldo = run;
-
-    var eg = rowsEmas.slice().sort(byDate), g = 0;
-    eg.forEach(function (r) {
-      var gm = num(r.gram);
-      g = r3(r.jenis === 'beli' ? g + gm : g - gm); r.saldoEmas = g;
-    });
-    curEmas = g;
-    preview(); epreview();
-
-    $('saldo').textContent = rp(run);
-    $('saldo').classList.toggle('neg', run < 0);
-    $('tin').textContent = rp(kasIn);
-    $('tout').textContent = rp(kasOut);
-    $('temas').textContent = fmtGram(g);
-    var brk = $('brk');
-    brk.hidden = !rowsEmas.length;
-    if (rowsEmas.length) brk.textContent = 'Kas ' + rp(kasIn - kasOut) + ' · Beli emas -' + rp(buyRp) + ' · Jual emas +' + rp(sellRp);
-    var loaded = loadedKas;
-    $('sub').textContent = loaded ? (rowsKas.length + ' transaksi kas, ' + rowsEmas.length + ' transaksi emas') : 'Memuat data…';
-
-    var tb = $('rows'); tb.textContent = '';
-    ev.slice().reverse().forEach(function (e) {
-      var tr = document.createElement('tr');
-      tr.appendChild(td('date', fmtDate(e.tanggal)));
-      tr.appendChild(td('n in', e.masuk ? rp(e.masuk) : '-'));
-      tr.appendChild(td('n out', e.keluar ? rp(e.keluar) : '-'));
-      tr.appendChild(td('n bal', rp(e.sisa)));
-      var kc = document.createElement('td'); kc.className = 'ket';
-      if (e.type === 'emas') { var bd = document.createElement('span'); bd.className = 'badge'; bd.textContent = 'Emas'; kc.appendChild(bd); }
-      kc.appendChild(document.createTextNode(e.ket));
-      tr.appendChild(kc);
-      var fc = document.createElement('td');
-      if (typeof e.foto === 'string' && e.foto.indexOf('data:image/') === 0) {
-        var tbtn = document.createElement('button'), im = document.createElement('img');
-        tbtn.type = 'button'; tbtn.className = 'thumbbtn'; tbtn.setAttribute('aria-label', 'Lihat foto bukti');
-        im.className = 'thumb'; im.alt = 'Foto bukti'; im.src = e.foto;
-        tbtn.appendChild(im);
-        tbtn.addEventListener('click', function () { openLb(e.foto); });
-        fc.appendChild(tbtn);
-      } else { fc.textContent = '-'; }
-      tr.appendChild(fc);
-      if (canWrite) {
-        var ac = document.createElement('td');
-        if (e.type === 'kas') ac.appendChild(delBtn('k:' + e.id, function () { del('k', e.id); }));
-        tr.appendChild(ac);
-      }
-      tb.appendChild(tr);
-    });
-    var em = $('empty');
-    em.hidden = ev.length > 0;
-    if (!ev.length) em.textContent = !loadedKas ? 'Memuat data…' : (canWrite ? 'Belum ada transaksi. Isi form di atas untuk mencatat saldo masuk atau keluar pertama.' : 'Belum ada transaksi yang dicatat.');
-    document.querySelector('.actcol').hidden = !canWrite;
-
-    var etb = $('erows'); etb.textContent = '';
-    eg.slice().reverse().forEach(function (r) {
-      var beli = r.jenis === 'beli', gm = num(r.gram), uang = num(r.uang);
-      var tr = document.createElement('tr');
-      tr.appendChild(td('date', fmtDate(r.tanggal)));
-      tr.appendChild(td(beli ? 'jenis-beli' : 'jenis-jual', beli ? 'Beli' : 'Jual'));
-      tr.appendChild(td('n', fmtGram(gm)));
-      tr.appendChild(td('n ' + (beli ? 'out' : 'in'), (beli ? '-' : '+') + rp(uang)));
-      tr.appendChild(td('n', gm ? rp(Math.round(uang / gm)) : '-'));
-      tr.appendChild(td('n bal', fmtGram(r.saldoEmas)));
-      tr.appendChild(td('ket', r.ket || ''));
-      if (canWrite) {
-        var ac = document.createElement('td');
-        ac.appendChild(delBtn('e:' + r.id, function () { del('e', r.id); }));
-        tr.appendChild(ac);
-      }
-      etb.appendChild(tr);
-    });
-    var ee = $('eempty');
-    ee.hidden = eg.length > 0;
-    if (!eg.length) ee.textContent = emasDenied ? 'Data emas tidak dapat dimuat.' : (!loadedEmas ? 'Memuat data…' : (canWrite ? 'Belum ada transaksi emas. Isi form di atas untuk mencatat pembelian atau penjualan pertama.' : 'Belum ada transaksi emas yang dicatat.'));
-    document.querySelector('.eactcol').hidden = !canWrite;
-    var hasImp = rowsKas.concat(rowsEmas).some(function (r) { return String(r.id).indexOf('imp-') === 0; });
-    $('importbox').hidden = !(canWrite && loadedKas && loadedEmas && !emasDenied && !hasImp);
-    $('emas-notice').hidden = !emasDenied;
-  }
-
-  function del(kind, id) {
-    var col = kind === 'k' ? colKas : colEmas, key = kind + ':' + id;
-    if (!col || !canWrite) return;
-    if (armed !== key) {
-      armed = key; clearTimeout(armTimer);
-      armTimer = setTimeout(function () { armed = null; render(); }, 3000);
-      render(); return;
-    }
-    armed = null; clearTimeout(armTimer);
-    col.doc(id).delete().catch(function () {
-      setMsg(kind === 'k' ? 'msg' : 'e-msg', 'Gagal menghapus. Coba lagi.', true);
-    });
-  }
-
   function setMode(m) {
     mode = m;
     $('m-in').classList.toggle('on', m === 'in'); $('m-out').classList.toggle('on', m === 'out');
@@ -495,61 +764,24 @@ button.thumbbtn { padding: 0; border: 0; background: none; display: block; }
     moneyInput($('f-amt')); moneyInput($('e-uang'));
     $('f-amt').addEventListener('input', preview);
     $('e-uang').addEventListener('input', epreview);
-    $('e-gram').addEventListener('input', function () {
-      var m = this.value.replace(/[^\d.,]/g, '').match(/^(\d*)([.,]?)(\d{0,3})/);
-      this.value = m ? m[1] + m[2] + m[3] : '';
-      epreview();
-    });
+    gramInput($('e-gram'), epreview);
     $('m-in').addEventListener('click', function () { setMode('in'); });
     $('m-out').addEventListener('click', function () { setMode('out'); });
     $('e-beli').addEventListener('click', function () { setEMode('beli'); });
     $('e-jual').addEventListener('click', function () { setEMode('jual'); });
-    $('foto-btn').addEventListener('click', function () { $('f-foto').click(); });
-    $('foto-del').addEventListener('click', clearFoto);
-    $('f-foto').addEventListener('change', function () {
-      var input = this, f = input.files && input.files[0];
-      if (!f) return;
-      fotoBusy = true; $('foto-msg').textContent = 'Memproses foto…';
-      compressImage(f).then(function (d) {
-        foto = d; $('foto-pv').src = d; $('foto-pv').hidden = false; $('foto-del').hidden = false;
-        $('foto-msg').textContent = Math.round(d.length / 1024) + ' KB';
-      }).catch(function () {
-        clearFoto(); $('foto-msg').textContent = 'Foto tidak bisa diproses. Coba foto lain.';
-      }).then(function () { fotoBusy = false; input.value = ''; });
-    });
     setMode('in'); setEMode('beli');
-
-    var impArmed = false, impTimer = null;
-    $('imp-go').addEventListener('click', function () {
-      var b = $('imp-go');
-      if (!impArmed) {
-        impArmed = true; b.textContent = 'Yakin impor?'; clearTimeout(impTimer);
-        impTimer = setTimeout(function () { impArmed = false; b.textContent = 'Impor sekarang'; }, 4000);
-        return;
-      }
-      impArmed = false; clearTimeout(impTimer); b.disabled = true; setMsg('imp-msg', 'Mengimpor…');
-      var batch = fs.batch();
-      IMPORT.kas.forEach(function (r, i) {
-        batch.set(colKas.doc('imp-k-' + pad2(i + 1)), { tanggal: r[0], masuk: r[1], keluar: r[2], ket: r[3], ts: IMP_BASE + i * 1000 });
-      });
-      IMPORT.emas.forEach(function (r, i) {
-        batch.set(colEmas.doc('imp-e-' + (i + 1)), { tanggal: r[0], jenis: r[1], gram: r[2], uang: r[3], ket: r[4], ts: IMP_BASE + (100 + i) * 1000 });
-      });
-      batch.commit().then(function () { setMsg('imp-msg', 'Selesai diimpor.'); })
-        .catch(function () { setMsg('imp-msg', 'Gagal mengimpor. Periksa koneksi, Rules emas, dan coba lagi.', true); b.disabled = false; b.textContent = 'Impor sekarang'; });
-    });
 
     $('form').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var amt = Number(digits($('f-amt').value)) || 0, tgl = $('f-tgl').value;
       if (!tgl) { setMsg('msg', 'Isi tanggal transaksi.', true); return; }
       if (!amt) { setMsg('msg', 'Isi jumlah saldo.', true); return; }
-      if (fotoBusy) { setMsg('msg', 'Tunggu foto selesai diproses.', true); return; }
+      if (pickKas.busy()) { setMsg('msg', 'Tunggu foto selesai diproses.', true); return; }
       var btn = $('save'); btn.disabled = true; setMsg('msg', 'Menyimpan…');
       var rec = { tanggal: tgl, masuk: mode === 'in' ? amt : 0, keluar: mode === 'out' ? amt : 0, ket: $('f-ket').value.trim(), ts: Date.now() };
-      if (foto) rec.foto = foto;
+      var fl = pickKas.get(); if (fl.length) rec.fotos = fl;
       colKas.add(rec)
-        .then(function () { $('f-amt').value = ''; $('f-ket').value = ''; clearFoto(); preview(); setMsg('msg', 'Tersimpan.'); })
+        .then(function () { $('f-amt').value = ''; $('f-ket').value = ''; pickKas.clear(); preview(); setMsg('msg', 'Tersimpan.'); })
         .catch(function () { setMsg('msg', 'Gagal menyimpan. Pastikan sudah masuk sebagai pengelola dan online.', true); })
         .then(function () { btn.disabled = false; });
     });
@@ -560,10 +792,13 @@ button.thumbbtn { padding: 0; border: 0; background: none; display: block; }
       if (!tgl) { setMsg('e-msg', 'Isi tanggal transaksi.', true); return; }
       if (!gm) { setMsg('e-msg', 'Isi berat emas dalam mayam.', true); return; }
       if (!uang) { setMsg('e-msg', 'Isi jumlah uang.', true); return; }
+      if (pickEmas.busy()) { setMsg('e-msg', 'Tunggu foto selesai diproses.', true); return; }
       if (emode === 'jual' && gm > curEmas + 0.0005) { setMsg('e-msg', 'Saldo emas tidak cukup untuk dijual.', true); return; }
       var btn = $('e-save'); btn.disabled = true; setMsg('e-msg', 'Menyimpan…');
-      colEmas.add({ tanggal: tgl, jenis: emode, gram: gm, uang: uang, ket: $('e-ket').value.trim(), ts: Date.now() })
-        .then(function () { $('e-gram').value = ''; $('e-uang').value = ''; $('e-ket').value = ''; epreview(); setMsg('e-msg', 'Tersimpan.'); })
+      var rec = { tanggal: tgl, jenis: emode, gram: gm, uang: uang, ket: $('e-ket').value.trim(), ts: Date.now() };
+      var fl = pickEmas.get(); if (fl.length) rec.fotos = fl;
+      colEmas.add(rec)
+        .then(function () { $('e-gram').value = ''; $('e-uang').value = ''; $('e-ket').value = ''; pickEmas.clear(); epreview(); setMsg('e-msg', 'Tersimpan.'); })
         .catch(function () { setMsg('e-msg', 'Gagal menyimpan. Pastikan sudah masuk sebagai pengelola, online, dan Rules emas sudah diperbarui.', true); })
         .then(function () { btn.disabled = false; });
     });
@@ -577,10 +812,16 @@ button.thumbbtn { padding: 0; border: 0; background: none; display: block; }
     $('adminpill').hidden = !canWrite;
     $('btn-logout').hidden = !canWrite;
     $('btn-login').hidden = canWrite;
-    if (canWrite) { $('login').hidden = true; setupForm(); }
+    if (canWrite) { $('login').hidden = true; setupForm(); } else { closeEdit(); }
     render();
   }
 
+  pickKas = makePicker('f'); pickEmas = makePicker('g'); edPicker = makePicker('ed');
+  moneyInput($('ed-amt')); gramInput($('ed-gram'));
+  $('ed-a').addEventListener('click', function () { setEdMode(edState && edState.kind === 'k' ? 'in' : 'beli'); });
+  $('ed-b').addEventListener('click', function () { setEdMode(edState && edState.kind === 'k' ? 'out' : 'jual'); });
+  $('ed-save').addEventListener('click', saveEdit);
+  $('ed-cancel').addEventListener('click', closeEdit);
   $('tab-kas').addEventListener('click', function () { setTab('kas'); });
   $('tab-emas').addEventListener('click', function () { setTab('emas'); });
   render();
@@ -627,7 +868,7 @@ button.thumbbtn { padding: 0; border: 0; background: none; display: block; }
     rowsEmas = snap.docs.map(function (d) { var o = d.data() || {}; o.id = d.id; return o; });
     if (!snap.metadata.fromCache) loadedEmas = true;
     render();
-  }, function (err) {
+  }, function () {
     emasDenied = true; loadedEmas = true;
     render();
   });
